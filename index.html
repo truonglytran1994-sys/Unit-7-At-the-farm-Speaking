@@ -40,6 +40,8 @@ h2.ph .tag{background:var(--cor);color:#fff;border-radius:999px;font-size:16px;p
 .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:6px}
 .b-listen{background:#E3F1F4;color:var(--teal)}
 .b-listen.playing{background:var(--sun);color:var(--ink)}
+.lbtns{display:flex;gap:8px;flex-wrap:wrap}
+.b-ans{background:#FDE8E1;color:#9C2F18}
 .b-next{background:var(--teal);color:#fff}
 .b-rec{background:var(--cor);color:#fff}
 .b-rec.on{background:#7A1F12;animation:pulse 1s infinite}
@@ -298,20 +300,19 @@ function renderQ(card){
   const r = qq.rounds[card.r];
   el.innerHTML =
     '<div class="qhead"><div class="qnum">'+(qi+1)+'</div><p class="qtext">'+esc(r.q)+'</p>' +
-    '<button type="button" class="btn b-listen" data-a="q">🔊 Nghe câu hỏi</button></div>' +
+    '<div class="lbtns"><button type="button" class="btn b-listen" data-a="q">🔊 Nghe câu hỏi</button>' +
+    '<button type="button" class="btn b-listen b-ans" data-a="model">🔊 Nghe câu trả lời mẫu</button></div></div>' +
     '<div class="body"><div class="scene"><span class="lbl">Tranh '+(card.r+1)+'/'+qq.rounds.length+'</span>'+sceneHtml(r.scene)+'</div>' +
     '<div><div class="opts">'+r.opts.map((o, j) => '<button type="button" class="opt" data-j="'+j+'">'+iconHtml(o.icon)+'<span>'+esc(o.t)+'</span><span class="mk"></span></button>').join("")+'</div>' +
     '<p class="fb" aria-live="polite"></p></div></div>' +
     '<div class="foot"><span class="say">'+(r.free ? 'Câu này không có đáp án sai: em chọn câu đúng với ý mình rồi nói to nhé.' : 'Chọn đúng rồi thì nói to cả câu trả lời nhé.')+'</span>' +
-    '<button type="button" class="btn b-listen" data-a="model">🔊 Nghe hỏi – đáp mẫu</button>' +
     '<span class="recbox"></span>' +
     '<button type="button" class="btn b-next" data-a="next">Next picture ➜</button></div>';
   const qt = el.querySelector(".qtext"), fb = el.querySelector(".fb");
   el.querySelector('[data-a="q"]').onclick = e => speak([{text:r.q, els:[qt, e.currentTarget]}]);
   el.querySelector('[data-a="model"]').onclick = e => {
-    const okIdx = r.opts.findIndex(o => o.ok);
-    const ob = el.querySelectorAll(".opt")[okIdx];
-    speak([{text:r.q, els:[qt, e.currentTarget], pause:700}, {text:r.opts[okIdx].t, els:[ob, e.currentTarget]}]);
+    const btn = e.currentTarget, ob = el.querySelectorAll(".opt");
+    speak(r.opts.map((o, j) => o.ok ? {text:o.t, els:[ob[j], btn], pause:700} : null).filter(Boolean));
   };
   el.querySelector('[data-a="next"]').onclick = () => {
     stopSpeech(); if (current && current.card === card) stopRec();
