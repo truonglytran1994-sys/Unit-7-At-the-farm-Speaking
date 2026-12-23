@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIT 7: At the farm (Speaking)</title>
+<style>
+:root{--ink:#1F2F3A;--teal:#17606E;--cor:#BF4128;--line:#C9D7DB;--bg:#F4FAF6;--ok:#1F8A4C;--bad:#C62E2E;--sun:#FFC93C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 48px}
+header.top{background:linear-gradient(135deg,#2E8B57,#17606E);color:#fff;border-radius:24px;padding:22px 22px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+header.top h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:.3px}
+header.top p{margin:4px 0 0;font-size:17px;opacity:.95}
+.speed{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);padding:6px;border-radius:999px}
+.speed span{font-size:15px;padding:0 6px}
+.speed button{border:0;border-radius:999px;padding:8px 14px;background:transparent;color:#fff;font-weight:700;font-size:15px}
+.speed button[aria-pressed="true"]{background:#fff;color:var(--teal)}
+nav.jump{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+nav.jump a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--teal);font-weight:700;text-decoration:none;font-size:16px}
+section.part{margin-top:22px}
+h2.ph{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:26px;color:var(--teal)}
+h2.ph .tag{background:var(--cor);color:#fff;border-radius:999px;font-size:16px;padding:3px 12px}
+.hint{margin:0 0 14px;font-size:16px;color:#3D4F5A}
+.wb{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.wcard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform .15s,border-color .15s}
+.wcard button.pic{border:0;background:#EEF7F1;border-radius:16px;padding:8px;width:100%;display:flex;justify-content:center;position:relative}
+
+.wcard button.pic::after{content:"🔊";position:absolute;right:6px;bottom:4px;font-size:16px}
+.wcard .en{font-size:22px;font-weight:800;margin-top:8px}
+.wcard .vi{font-size:15px;color:#4A5C66}
+.wcard.speaking{border-color:var(--sun);transform:scale(1.04)}
+.q{background:#fff;border:2px solid var(--line);border-radius:24px;padding:16px;margin-bottom:18px}
+.qhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qnum{width:44px;height:44px;border-radius:50%;background:var(--cor);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qtext{font-size:clamp(22px,4.2vw,28px);font-weight:800;margin:0;flex:1;min-width:200px}
+.qtext.speaking{color:var(--cor)}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+.b-listen{background:#E3F1F4;color:var(--teal)}
+.b-listen.playing{background:var(--sun);color:var(--ink)}
+.b-next{background:var(--teal);color:#fff}
+.b-rec{background:var(--cor);color:#fff}
+.b-rec.on{background:#7A1F12;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.round{font-size:15px;color:#4A5C66;margin-left:auto}
+.body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:14px;align-items:start}
+@media (max-width:720px){.body{grid-template-columns:1fr}}
+.scene{background:linear-gradient(#DDF3FF 0 58%,#B8E39B 58%);border-radius:20px;min-height:220px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;position:relative}
+.scene img{object-fit:contain}
+.farmpic{position:relative;display:inline-block;flex-shrink:0}
+.farmpic img{position:absolute;left:0;top:0;width:82%;height:82%;object-fit:contain}
+.farmpic img.tr{left:auto;top:auto;right:0;bottom:0;width:52%;height:52%}
+.scene .lbl{position:absolute;left:10px;top:8px;background:rgba(255,255,255,.85);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;color:var(--teal)}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.85);border-radius:16px;padding:8px 12px}
+.act img,.act svg{width:72px;height:72px}
+.act b{font-size:22px}
+.qmark{font-size:56px;font-weight:900;color:var(--cor);line-height:1}
+.dots{display:flex;gap:10px;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:#FAFCFD;border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-size:clamp(19px,3.4vw,22px);font-weight:700;min-height:64px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#8FB3BB}
+.opt .ic{width:46px;height:46px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;border-radius:12px;background:#EEF4F6}
+
+.opt .sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.25)}
+.opt.speaking{background:#FFF6D9}
+.opt.right{border-color:var(--ok);background:#E7F6EC}
+.opt.wrong{border-color:var(--bad);background:#FCEAEA}
+.opt .mk{margin-left:auto;font-size:26px}
+.fb{min-height:28px;margin:10px 2px 0;font-weight:700;font-size:18px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
+.foot audio{height:40px;max-width:100%}
+.foot .say{font-size:16px;color:#3D4F5A;flex-basis:100%}
+.micnote{background:#FFF3E0;border:2px solid #F4B860;border-radius:14px;padding:10px 14px;margin:10px 0;font-size:16px}
+footer{text-align:center;color:#5B6E78;font-size:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>UNIT 7: At the farm</h1>
+    <p>Speaking · Luyện nói về con vật ở nông trại</p>
+  </div>
+  <div class="speed" role="group" aria-label="Tốc độ đọc">
+    <span>Tốc độ:</span>
+    <button type="button" data-rate="0.55">Chậm</button>
+    <button type="button" data-rate="0.75">Vừa</button>
+    <button type="button" data-rate="0.95">Nhanh</button>
+  </div>
+</header>
+<nav class="jump"><a href="#wordbank">1. Word bank</a><a href="#questions">2. 5 câu hỏi luyện nói</a></nav>
+
+<section class="part" id="wordbank">
+  <h2 class="ph"><span class="tag">Phần 1</span> Word bank</h2>
+  <p class="hint">Bấm vào hình để nghe đọc từ tiếng Anh, rồi đọc theo thật to.</p>
+  <div class="wb" id="wb"></div>
+</section>
+
+<section class="part" id="questions">
+  <h2 class="ph"><span class="tag">Phần 2</span> 5 câu hỏi luyện nói</h2>
+  <p class="hint" id="qHint"></p>
+  <div class="micnote" id="micNote" hidden></div>
+  <div id="qs"></div>
+</section>
+<footer>UNIT 7 · At the farm · Speaking practice</footer>
+</div>
+
+<script>
+const NOTO = {farmer:"farmer",cow:"cow",sheep:"ewe",goat:"goat",donkey:"donkey",horse:"horse",duck:"duck",frog:"frog",snake:"snake",snail:"snail",spider:"spider",lizard:"lizard",run:"person-running",swim:"person-swimming",walk:"person-walking",house:"house-with-garden",tractor:"tractor"};
+const IMG = {}; for (const k in NOTO) IMG[k] = "https://api.iconify.design/noto/" + NOTO[k] + ".svg";
+function pic(k, w, alt){
+  const a = alt === undefined ? k : alt;
+  if (k === "farm") return '<span class="farmpic" role="img" aria-label="'+a+'" style="width:'+w+'px;height:'+w+'px"><img alt="" src="'+IMG.house+'"><img alt="" class="tr" src="'+IMG.tractor+'"></span>';
+  return '<img alt="'+a+'" src="'+IMG[k]+'" style="width:'+w+'px;height:'+w+'px;object-fit:contain">';
+}
+const VN = {farm:"nông trại",farmer:"người nông dân",cow:"con bò",sheep:"con cừu",goat:"con dê",donkey:"con lừa",horse:"con ngựa",duck:"con vịt",frog:"con ếch",snake:"con rắn",snail:"con ốc sên",spider:"con nhện",lizard:"con thằn lằn"};
+const WB = ["farm","farmer","cow","sheep","goat","donkey","horse","duck","frog","snake","snail","spider","lizard"];
+const COL = {green:"#3BAA4A",red:"#E53935",blue:"#1E88E5",white:"#FFFFFF",black:"#222222",pink:"#F48FB1",brown:"#8D5A2B",purple:"#8E44AD",grey:"#9E9E9E",yellow:"#FDD835",orange:"#FB8C00"};
+const PL = {sheep:"sheep",horse:"horses",duck:"ducks",goat:"goats",frog:"frogs",spider:"spiders",snake:"snakes"};
+const NUM = ["zero","one","two","three","four","five","six"];
+const art = w => /^[aeiou]/.test(w) ? "an" : "a";
+const Q = [
+  {title:"What's this?", rounds:[
+    {pic:"cow", ans:["goat","cow","horse"]},
+    {pic:"farmer", ans:["farmer","farm","duck"]},
+    {pic:"snail", ans:["snake","spider","snail"]},
+    {pic:"lizard", ans:["lizard","frog","duck"]},
+    {pic:"donkey", ans:["horse","sheep","donkey"]},
+    {pic:"farm", ans:["farmer","farm","frog"]}
+  ].map(r => ({scene:{type:"one",k:r.pic}, q:"What's this?", opts:r.ans.map(a => ({t:"It's "+art(a)+" "+a+".", icon:{img:a}, ok:a===r.pic}))}))},
+  {title:"What colour is the …?", rounds:[
+    ["frog","green",["red","green","blue"]],
+    ["sheep","white",["white","black","pink"]],
+    ["horse","brown",["purple","green","brown"]],
+    ["donkey","grey",["yellow","grey","orange"]],
+    ["lizard","green",["green","blue","red"]]
+  ].map(([k,c,o]) => ({scene:{type:"one",k}, q:"What colour is the "+k+"?", opts:o.map(x => ({t:"The "+k+" is "+x+".", icon:{sw:x}, ok:x===c}))}))},
+  {title:"How many … are there?", rounds:[
+    ["duck",3,[2,3,4]],["horse",2,[2,3,5]],["goat",4,[3,4,5]],["frog",5,[4,5,6]],["sheep",4,[2,4,5]]
+  ].map(([k,n,o]) => ({scene:{type:"many",k,n}, q:"How many "+PL[k]+" are there?", opts:o.map(x => ({t:"There are "+NUM[x]+" "+PL[k]+".", icon:{n:x}, ok:x===n}))}))},
+  {title:"Can a … …?", rounds:[
+    ["frog","jump",true],["snake","walk",false],["duck","swim",true],["horse","run",true],["snail","run",false]
+  ].map(([k,v,y]) => ({scene:{type:"can",k,v}, q:"Can "+art(k)+" "+k+" "+v+"?", opts:[
+    {t:"Yes, it can. "+cap(art(k))+" "+k+" can "+v+".", icon:{yn:"Yes"}, ok:y},
+    {t:"No, it can't. "+cap(art(k))+" "+k+" can't "+v+".", icon:{yn:"No"}, ok:!y}]}))},
+  {title:"Do you like …?", rounds:["spider","horse","snake","duck","frog"].map(k => ({scene:{type:"one",k}, q:"Do you like "+PL[k]+"?", free:true, opts:[
+    {t:"Yes, I do. I like "+PL[k]+".", icon:{yn:"👍"}, ok:true},
+    {t:"No, I don't. I don't like "+PL[k]+".", icon:{yn:"👎"}, ok:true}]}))}
+];
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- speech ---------- */
+let voice = null;
+function pickVoice(){
+  const us = speechSynthesis.getVoices().filter(v => /^en[-_](US|GB)$/i.test(v.lang));
+  const rank = v => {
+    const n = v.name;
+    if (/(Aria|Jenny|Ana|Michelle|Emma|Ava).*(Natural|Online)/i.test(n)) return 0;
+    if (/(Natural|Online)/i.test(n)) return 1;
+    if (/Google US English/i.test(n)) return 2;
+    if (/(Ava|Samantha|Allison|Susan|Zoe|Nicky).*(Premium|Enhanced)/i.test(n)) return 3;
+    if (/Samantha|Ava|Allison|Nicky|Zoe/i.test(n)) return 4;
+    if (/Zira|Female/i.test(n)) return 6;
+    if (/Fred|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i.test(n)) return 9;
+    return /en[-_]US/i.test(v.lang) ? 5 : 7;
+  };
+  us.sort((a, b) => rank(a) - rank(b));
+  voice = us[0] || null;
+}
+const hasTTS = "speechSynthesis" in window;
+if (hasTTS){ try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch(e){} }
+let RATE = 0.75;
+try { const r = parseFloat(localStorage.getItem("u7_rate")); if (r >= 0.5 && r <= 1.2) RATE = r; } catch(e){}
+function paintSpeed(){ document.querySelectorAll(".speed button").forEach(b => b.setAttribute("aria-pressed", String(parseFloat(b.dataset.rate) === RATE))); }
+document.querySelectorAll(".speed button").forEach(b => b.addEventListener("click", () => { RATE = parseFloat(b.dataset.rate); try { localStorage.setItem("u7_rate", RATE); } catch(e){} paintSpeed(); }));
+paintSpeed();
+let speakToken = 0, activeEls = [];
+function clearActive(){ activeEls.forEach(e => e.classList.remove("speaking","playing")); activeEls = []; }
+function speak(items){
+  if (!hasTTS) { alert("Trình duyệt này không đọc được tiếng Anh. Em hãy dùng Chrome hoặc Safari nhé."); return; }
+  speechSynthesis.cancel(); clearActive();
+  const token = ++speakToken; let i = 0;
+  const next = () => {
+    if (token !== speakToken) return;
+    clearActive();
+    if (i >= items.length) return;
+    const it = items[i++];
+    (it.els || []).forEach(e => { e.classList.add(e.tagName === "BUTTON" && e.classList.contains("btn") ? "playing" : "speaking"); activeEls.push(e); });
+    const u = new SpeechSynthesisUtterance(it.text);
+    if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-US"; u.rate = RATE; u.pitch = 1.05;
+    u.onend = () => setTimeout(next, it.pause ?? 450);
+    u.onerror = () => { if (token === speakToken) clearActive(); };
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+function stopSpeech(){ if (hasTTS){ speakToken++; speechSynthesis.cancel(); clearActive(); } }
+
+/* ---------- word bank ---------- */
+WB.forEach(k => {
+  const d = document.createElement("div");
+  d.className = "wcard";
+  d.innerHTML = '<button class="pic" type="button" aria-label="Nghe từ '+k+'">'+pic(k,88)+'</button><div class="en">'+k+'</div><div class="vi">'+VN[k]+'</div>';
+  d.querySelector("button").addEventListener("click", () => speak([{text:k, els:[d]}]));
+  $("#wb").appendChild(d);
+});
+
+/* ---------- recording ---------- */
+let embedded = false; try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+const CAN_REC = !embedded && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+$("#qHint").innerHTML = 'Mỗi câu: <b>1.</b> Bấm 🔊 nghe câu hỏi. <b>2.</b> Nhìn tranh, chọn câu trả lời đúng (bấm vào để nghe). <b>3.</b> ' +
+  (CAN_REC ? 'Bấm <b>🎙 Ghi âm</b>, nói to câu trả lời, bấm <b>Dừng</b> rồi nghe lại.' : 'Tự nói to câu trả lời.') +
+  ' <b>4.</b> Bấm <b>Next picture</b> để luyện tranh khác.';
+let current = null;
+function pickMime(){
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+  return ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(t => MediaRecorder.isTypeSupported(t)) || "";
+}
+function micProblem(msg){ const n = $("#micNote"); n.hidden = false; n.textContent = msg; }
+async function startRec(card){
+  stopSpeech(); document.querySelectorAll("audio").forEach(a => a.pause());
+  if (current) stopRec();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+  catch(e){
+    micProblem(e && e.name === "NotAllowedError"
+      ? "Em chưa cho phép dùng micro. Hãy bấm vào biểu tượng ổ khóa cạnh thanh địa chỉ, chọn Cho phép Micro, rồi thử lại."
+      : "Không tìm thấy micro. Em kiểm tra micro của máy rồi thử lại nhé.");
+    return;
+  }
+  $("#micNote").hidden = true;
+  const mime = pickMime();
+  const mr = mime ? new MediaRecorder(stream, {mimeType:mime}) : new MediaRecorder(stream);
+  const chunks = [];
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    if (chunks.length){
+      if (card.recUrl) URL.revokeObjectURL(card.recUrl);
+      card.recUrl = URL.createObjectURL(new Blob(chunks, {type: mr.mimeType || mime || "audio/webm"}));
+    }
+    paintRec(card);
+  };
+  current = {card, mr, t0:Date.now()};
+  current.tick = setInterval(() => paintRec(card), 500);
+  current.auto = setTimeout(() => { if (current && current.card === card) stopRec(); }, 60000);
+  mr.start(); paintRec(card);
+}
+function stopRec(){
+  if (!current) return;
+  const c = current; current = null;
+  clearInterval(c.tick); clearTimeout(c.auto);
+  try { c.mr.stop(); } catch(e){}
+  paintRec(c.card);
+}
+function paintRec(card){
+  const f = card.el.querySelector(".recbox");
+  if (!CAN_REC){ f.innerHTML = ""; return; }
+  const on = current && current.card === card;
+  const sec = on ? Math.floor((Date.now() - current.t0) / 1000) : 0;
+  f.innerHTML = '<button type="button" class="btn b-rec'+(on ? ' on' : '')+'">'+(on ? '⏹ Dừng ('+sec+' giây)' : (card.recUrl ? '🎙 Ghi âm lại' : '🎙 Ghi âm'))+'</button>' +
+    (card.recUrl && !on ? '<audio controls src="'+card.recUrl+'"></audio>' : '');
+  f.querySelector("button").onclick = () => on ? stopRec() : startRec(card);
+}
+
+/* ---------- questions ---------- */
+const jumpSvg = '<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 60 Q36 0 62 60" fill="none" stroke="#BF4128" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M54 52 L62 62 L66 49" fill="none" stroke="#BF4128" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function sceneHtml(s){
+  const img = (k, w) => pic(k, w);
+  if (s.type === "one") return img(s.k, 170);
+  if (s.type === "many"){ const w = s.n <= 3 ? 96 : 78; return Array.from({length:s.n}, () => img(s.k, w)).join(""); }
+  const verb = '<div class="act">'+(s.v === "jump" ? jumpSvg : pic(s.v, 72, ""))+'<b>'+s.v+'</b></div>';
+  return img(s.k, 130) + verb + '<span class="qmark">?</span>';
+}
+function iconHtml(ic){
+  if (ic.img) return '<span class="ic">'+pic(ic.img, 40, "")+'</span>';
+  if (ic.sw) return '<span class="ic" style="background:transparent"><span class="sw" style="background:'+COL[ic.sw]+'"></span></span>';
+  if (ic.yn === "No") return '<span class="ic" style="font-size:17px;background:#FBE3E3;color:#C62E2E">No</span>';
+  if (ic.n !== undefined) return '<span class="ic" style="background:#FFE9B3;color:#7A4B00">'+ic.n+'</span>';
+  return '<span class="ic"'+(ic.yn.length > 2 ? ' style="font-size:17px;background:'+(ic.yn==="Yes"?"#DFF3E6;color:#1F8A4C":"#FBE3E3;color:#C62E2E")+'"' : '')+'>'+ic.yn+'</span>';
+}
+const cards = [];
+Q.forEach((qq, qi) => {
+  const el = document.createElement("article");
+  el.className = "q";
+  $("#qs").appendChild(el);
+  const card = {qq, qi, r:0, el, recUrl:null};
+  cards.push(card);
+  renderQ(card);
+});
+function renderQ(card){
+  const {qq, qi, el} = card;
+  const r = qq.rounds[card.r];
+  el.innerHTML =
+    '<div class="qhead"><div class="qnum">'+(qi+1)+'</div><p class="qtext">'+esc(r.q)+'</p>' +
+    '<button type="button" class="btn b-listen" data-a="q">🔊 Nghe câu hỏi</button></div>' +
+    '<div class="body"><div class="scene"><span class="lbl">Tranh '+(card.r+1)+'/'+qq.rounds.length+'</span>'+sceneHtml(r.scene)+'</div>' +
+    '<div><div class="opts">'+r.opts.map((o, j) => '<button type="button" class="opt" data-j="'+j+'">'+iconHtml(o.icon)+'<span>'+esc(o.t)+'</span><span class="mk"></span></button>').join("")+'</div>' +
+    '<p class="fb" aria-live="polite"></p></div></div>' +
+    '<div class="foot"><span class="say">'+(r.free ? 'Câu này không có đáp án sai: em chọn câu đúng với ý mình rồi nói to nhé.' : 'Chọn đúng rồi thì nói to cả câu trả lời nhé.')+'</span>' +
+    '<button type="button" class="btn b-listen" data-a="model">🔊 Nghe hỏi – đáp mẫu</button>' +
+    '<span class="recbox"></span>' +
+    '<button type="button" class="btn b-next" data-a="next">Next picture ➜</button></div>';
+  const qt = el.querySelector(".qtext"), fb = el.querySelector(".fb");
+  el.querySelector('[data-a="q"]').onclick = e => speak([{text:r.q, els:[qt, e.currentTarget]}]);
+  el.querySelector('[data-a="model"]').onclick = e => {
+    const okIdx = r.opts.findIndex(o => o.ok);
+    const ob = el.querySelectorAll(".opt")[okIdx];
+    speak([{text:r.q, els:[qt, e.currentTarget], pause:700}, {text:r.opts[okIdx].t, els:[ob, e.currentTarget]}]);
+  };
+  el.querySelector('[data-a="next"]').onclick = () => {
+    stopSpeech(); if (current && current.card === card) stopRec();
+    if (card.recUrl){ URL.revokeObjectURL(card.recUrl); card.recUrl = null; }
+    card.r = (card.r + 1) % qq.rounds.length; renderQ(card);
+  };
+  el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const o = r.opts[+b.dataset.j];
+    speak([{text:o.t, els:[b]}]);
+    el.querySelectorAll(".opt").forEach(x => { if (!x.classList.contains("right")) { x.classList.remove("wrong"); x.querySelector(".mk").textContent = ""; } });
+    if (r.free){
+      el.querySelectorAll(".opt").forEach(x => { x.classList.remove("right"); x.querySelector(".mk").textContent = ""; });
+      b.classList.add("right"); b.querySelector(".mk").textContent = "✓";
+      fb.className = "fb ok"; fb.textContent = "Great! Bây giờ em nói to câu này nhé.";
+    } else if (o.ok){
+      b.classList.add("right"); b.querySelector(".mk").textContent = "✓";
+      fb.className = "fb ok"; fb.textContent = "Well done! Đúng rồi. Em nói to cả câu nhé.";
+    } else {
+      b.classList.add("wrong"); b.querySelector(".mk").textContent = "✗";
+      fb.className = "fb bad"; fb.textContent = "Try again! Em nhìn tranh và chọn lại nhé.";
+    }
+  });
+  paintRec(card);
+}
+</script>
+</body>
+</html>
